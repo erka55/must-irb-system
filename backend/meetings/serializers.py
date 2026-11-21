@@ -3,8 +3,58 @@ from .models import Meeting, DecisionLog, DecisionLetter
 from proposals.models import Proposal
 
 
+class DecisionLetterSerializer(serializers.ModelSerializer):
+    proposal_no = serializers.CharField(
+        source="decision_log.proposal.application_no", read_only=True
+    )
+    proposal_title = serializers.CharField(
+        source="decision_log.proposal.title", read_only=True
+    )
+    decision_type = serializers.CharField(
+        source="decision_log.decision", read_only=True
+    )
+    decision_display = serializers.CharField(
+        source="decision_log.get_decision_display", read_only=True
+    )
+    status_display = serializers.CharField(source="get_status_display", read_only=True)
+    approved_by_name = serializers.SerializerMethodField()
+
+    def get_approved_by_name(self, obj):
+        if obj.approved_by:
+            return obj.approved_by.get_full_name() or obj.approved_by.username
+        return ""
+
+    class Meta:
+        model = DecisionLetter
+        fields = [
+            "id",
+            "decision_log",
+            "proposal_no",
+            "proposal_title",
+            "decision_type",
+            "decision_display",
+            "status",
+            "status_display",
+            "draft_text",
+            "scanned_pdf",
+            "approved_by",
+            "approved_by_name",
+            "approved_at",
+            "created_at",
+            "updated_at",
+        ]
+        read_only_fields = [
+            "status",
+            "approved_by",
+            "approved_at",
+            "created_at",
+            "updated_at",
+        ]
+
+
 class DecisionLogSerializer(serializers.ModelSerializer):
     recorded_by_name = serializers.SerializerMethodField()
+    letter = DecisionLetterSerializer(source="decision_letter", read_only=True)
 
     def get_recorded_by_name(self, obj):
         if obj.recorded_by:
@@ -35,6 +85,7 @@ class DecisionLogSerializer(serializers.ModelSerializer):
             "created_at",
             "proposal_title",
             "proposal_no",
+            "letter",
         ]
         read_only_fields = ["recorded_by", "created_at"]
 
@@ -147,34 +198,3 @@ class MeetingSerializer(serializers.ModelSerializer):
                 )
 
         return attrs
-
-
-class DecisionLetterSerializer(serializers.ModelSerializer):
-    # Фронтэндэд харуулахад амар байх үүднээс хэрэгтэй мэдээллүүдийг татаж өгөх
-    proposal_no = serializers.CharField(
-        source="decision_log.proposal.application_no", read_only=True
-    )
-    proposal_title = serializers.CharField(
-        source="decision_log.proposal.title", read_only=True
-    )
-    decision_type = serializers.CharField(
-        source="decision_log.decision", read_only=True
-    )
-    decision_display = serializers.CharField(
-        source="decision_log.get_decision_display", read_only=True
-    )
-
-    class Meta:
-        model = DecisionLetter
-        fields = [
-            "id",
-            "decision_log",
-            "proposal_no",
-            "proposal_title",
-            "decision_type",
-            "decision_display",
-            "draft_text",
-            "scanned_pdf",
-            "created_at",
-            "updated_at",
-        ]

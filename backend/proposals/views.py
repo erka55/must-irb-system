@@ -95,6 +95,16 @@ class ProposalViewSet(viewsets.ModelViewSet):
             )
 
         proposal = self.get_object()
+
+        # Төлөв шалгах: Зөвхөн илгээгдсэн эсвэл хянагдаж буй төсөлд л шүүмжлэгч томилно
+        if proposal.status not in ["SUBMITTED", "UNDER_REVIEW"]:
+            return Response(
+                {
+                    "detail": "Хурлын шийдвэр гарсан эсвэл хянагдаж дууссан төсөлд шүүмжлэгч томилох боломжгүй."
+                },
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
         reviewer_id = request.data.get("reviewer_id")
 
         if not reviewer_id:
@@ -149,8 +159,6 @@ class ProposalViewSet(viewsets.ModelViewSet):
         permission_classes=[permissions.IsAuthenticated],
     )
     def remove_reviewer(self, request, pk=None):
-        proposal = self.get_object()
-
         # Зөвхөн Нарийн бичиг, Дарга хасах эрхтэй (Админыг хассан)
         if getattr(request.user, "role", "") not in [
             "CHAIR",
@@ -159,6 +167,17 @@ class ProposalViewSet(viewsets.ModelViewSet):
             return Response(
                 {"error": "Зөвхөн Нарийн бичиг болон Дарга шүүмжлэгчийг хасах эрхтэй."},
                 status=status.HTTP_403_FORBIDDEN,
+            )
+
+        proposal = self.get_object()
+
+        # Төлөв шалгах: Хурлын шийдвэр гарсан үед шүүмжлэгч хасахыг хориглоно
+        if proposal.status not in ["SUBMITTED", "UNDER_REVIEW"]:
+            return Response(
+                {
+                    "detail": "Хурлын шийдвэр гарсан эсвэл хянагдаж дууссан төслөөс шүүмжлэгч хасах боломжгүй."
+                },
+                status=status.HTTP_400_BAD_REQUEST,
             )
 
         reviewer_id = request.data.get("reviewer_id")

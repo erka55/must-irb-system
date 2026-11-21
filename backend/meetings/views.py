@@ -188,16 +188,91 @@ class DecisionLogViewSet(viewsets.ReadOnlyModelViewSet):
 class DecisionLetterViewSet(viewsets.ModelViewSet):
     queryset = DecisionLetter.objects.all().order_by("-created_at")
     serializer_class = DecisionLetterSerializer
-    # permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [permissions.IsAuthenticated]
+
+    def update(self, request, *args, **kwargs):
+        letter = self.get_object()
+        # Хэрэв аль хэдийн баталгаажсан бол ноорог засахыг хориглоно
+        if letter.status == DecisionLetter.Status.FINALIZED:
+            return Response(
+                {
+                    "detail": "Энэ албан бичиг баталгаажсан тул засвар оруулах боломжгүй."
+                },
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        return super().update(request, *args, **kwargs)
+
+    @action(detail=True, methods=["post"])
+    def finalize(self, request, pk=None):
+        """Дарга албан бичгийн нооргийг эцэслэн баталгаажуулж түгжих"""
+        letter = self.get_object()
+
+        # Зөвхөн Дарга эсвэл Админ баталгаажуулах эрхтэй
+        if request.user.role != User.Role.CHAIR and not request.user.is_staff:
+            return Response(
+                {"detail": "Зөвхөн хорооны дарга албан бичгийг баталгаажуулах эрхтэй."},
+                status=status.HTTP_403_FORBIDDEN,
+            )
+
+        if letter.status == DecisionLetter.Status.FINALIZED:
+            return Response(
+                {"detail": "Энэ албан бичиг аль хэдийн баталгаажсан байна."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        # Хэрэв баталгаажуулах үедээ хамгийн сүүлийн засвараа хамт илгээсэн бол хадгална
+        draft_text = request.data.get("draft_text")
+        if draft_text is not None:
+            letter.draft_text = draft_text
+
+        letter.status = DecisionLetter.Status.FINALIZED
+        letter.approved_by = request.user
+        letter.approved_at = timezone.now()
+        letter.save()
+
+        return Response(
+            DecisionLetterSerializer(letter, context={"request": request}).data,
+            status=status.HTTP_200_OK,
+        )
 
     @action(detail=True, methods=["post"], parser_classes=[MultiPartParser, FormParser])
     def upload_pdf(self, request, pk=None):
         letter = self.get_object()
-        file = request.FILES.get("scanned_pdf")
 
+        # Зөвхөн Дарга, Нарийн бичиг эсвэл Админ PDF хуулах эрхтэй
+        if (
+            request.user.role not in [User.Role.CHAIR, User.Role.SECRETARY]
+            and not request.user.is_staff
+        ):
+            return Response(
+                {
+                    "detail": "Зөвхөн Хорооны дарга болон Нарийн бичиг скан PDF хуулах эрхтэй."
+                },
+                status=status.HTTP_403_FORBIDDEN,
+            )
+
+        # Зөвхөн баталгаажсан албан бичиг дээр скан PDF хуулна
+        if letter.status != DecisionLetter.Status.FINALIZED:
+            return Response(
+                {
+                    "detail": "Дарга албан бичгийг баталгаажуулсны дараа скан PDF хуулах боломжтой."
+                },
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        # Аль хэдийн PDF орсон бол дахин хуулахыг хориглох
+        if letter.scanned_pdf:
+            return Response(
+                {
+                    "detail": "Эцсийн скан PDF файл аль хэдийн орсон тул дахин хуулах боломжгүй."
+                },
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        file = request.FILES.get("scanned_pdf")
         if not file:
             return Response(
-                {"error": "PDF файл илгээгээгүй байна."},
+                {"detail": "PDF файл илгээгээгүй байна."},
                 status=status.HTTP_400_BAD_REQUEST,
             )
 

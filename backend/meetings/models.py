@@ -72,11 +72,21 @@ class DecisionLog(models.Model):
 
 
 class DecisionLetter(models.Model):
+    class Status(models.TextChoices):
+        DRAFT = "DRAFT", "Ноорог"
+        FINALIZED = "FINALIZED", "Баталгаажсан (Түгжигдсэн)"
+
     decision_log = models.OneToOneField(
         DecisionLog,
         on_delete=models.CASCADE,
         related_name="decision_letter",
         verbose_name="Хурлын шийдвэр",
+    )
+    status = models.CharField(
+        max_length=20,
+        choices=Status.choices,
+        default=Status.DRAFT,
+        verbose_name="Төлөв",
     )
     draft_text = models.TextField(
         blank=True, null=True, verbose_name="Албан бичгийн ноорог текст"
@@ -87,11 +97,21 @@ class DecisionLetter(models.Model):
         null=True,
         verbose_name="Гарын үсэг зурж, тамгалсан эцсийн PDF файл",
     )
+    approved_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="approved_letters",
+        verbose_name="Баталгаажуулсан дарга",
+    )
+    approved_at = models.DateTimeField(
+        null=True, blank=True, verbose_name="Баталгаажуулсан огноо"
+    )
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
     def __str__(self):
-        # DecisionLog-оос шийдвэрийн төрөл болон төслийн дугаарыг дуудаж харуулах
         decision_display = self.decision_log.get_decision_display()
         proposal_no = self.decision_log.proposal.application_no
         return f"{decision_display} албан бичиг: {proposal_no}"
