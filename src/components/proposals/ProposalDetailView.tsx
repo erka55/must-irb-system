@@ -10,6 +10,8 @@ import { useAuth } from "@/context/AuthContext";
 import ReviewerManagement from "./ReviewerManagement";
 import ReviewEvaluation from "./ReviewEvaluation";
 import { DocumentsList } from "./DocumentsList";
+// ШИНЭЭР НЭМСЭН ИМПОРТ
+import DecisionLetterManager from "../meetings/DecisionLetterManager";
 
 export function ProposalDetailView({ id }: { id: string }) {
   const router = useRouter();
@@ -242,7 +244,7 @@ export function ProposalDetailView({ id }: { id: string }) {
                   )}
                 </div>
 
-                {/* ШҮҮМЖЛЭГЧИЙН УДИРДЛАГА (Төсөл ноорог биш үед л харагдана) */}
+                {/* ШҮҮМЖЛЭГЧИЙН УДИРДЛАГА */}
                 {proposal.status !== "DRAFT" && (
                   <ReviewerManagement
                     proposalId={id}
@@ -250,6 +252,10 @@ export function ProposalDetailView({ id }: { id: string }) {
                     userRole={user?.role}
                     onUpdate={fetchProposal}
                     reviewProgress={proposal.review_progress}
+                    canManageReviewers={
+                      ["SUBMITTED", "UNDER_REVIEW"].includes(proposal.status) &&
+                      !(proposal.final_decisions && proposal.final_decisions.length > 0)
+                    }
                   />
                 )}
 
@@ -282,7 +288,7 @@ export function ProposalDetailView({ id }: { id: string }) {
                   </div>
                 )}
 
-                {/* ХУРЛЫН ЭЦСИЙН ШИЙДВЭРҮҮД (DECISION LOGS) - ШИНЭЭР НЭМЭГДСЭН */}
+                {/* ХУРЛЫН ЭЦСИЙН ШИЙДВЭРҮҮД (DECISION LOGS) */}
                 {proposal.final_decisions && proposal.final_decisions.length > 0 && (
                   <div className="p-4 bg-indigo-50 rounded-lg border border-indigo-200 space-y-3 mt-6">
                     <h3 className="text-base font-semibold text-indigo-900 flex items-center gap-2">⚖️ Хурлын шийдвэрүүд</h3>
@@ -323,6 +329,28 @@ export function ProposalDetailView({ id }: { id: string }) {
                                 </a>
                               </div>
                             )}
+
+                            {/* БҮХ ЭРХТЭЙ ХЭРЭГЛЭГЧДЭД ЗОРИУЛСАН АЛБАН БИЧИГ ТАТАХ ТОВЧ */}
+                            {decisionLog.letter && decisionLog.letter.scanned_pdf && (
+                              <div className="mt-4 pt-3 border-t border-indigo-100 flex items-center justify-between bg-indigo-50/50 p-3 rounded">
+                                <div className="flex flex-col">
+                                  <span className="font-semibold text-indigo-900 text-sm">Албан ёсны шийдвэрийн хуудас</span>
+                                  <span className="text-xs text-indigo-600">
+                                    {user?.role === "RESEARCHER"
+                                      ? "Та энэхүү албан бичгийг татан авч хадгална уу."
+                                      : "Хорооны эцсийн шийдвэрийн албан бичиг."}
+                                  </span>
+                                </div>
+                                <a
+                                  href={decisionLog.letter.scanned_pdf}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="bg-indigo-600 text-white px-4 py-2 rounded-md font-semibold text-sm hover:bg-indigo-700 transition-colors shadow-sm flex items-center gap-2"
+                                >
+                                  📄 Албан бичиг татах (PDF)
+                                </a>
+                              </div>
+                            )}
                           </div>
                         );
                       })}
@@ -336,10 +364,7 @@ export function ProposalDetailView({ id }: { id: string }) {
                   const isAssignedReviewer = proposal.reviewers?.some((reviewer: any) => String(reviewer.id) === String(user?.id));
                   const isUnderReview = proposal.status === "UNDER_REVIEW";
 
-                  // 1. Тухайн хэрэглэгчийн БҮХ шүүмжийг шүүж авах
                   const userReviews = proposal.reviews?.filter((review: any) => String(review.reviewer) === String(user?.id)) || [];
-
-                  // 2. ID-гаар нь бууруулах дарааллаар эрэмбэлээд хамгийн эхнийхийг буюу сүүлд бичигдсэнийг нь авах
                   const currentUserReview = userReviews.sort((a: any, b: any) => b.id - a.id)[0];
 
                   return isAuthorizedRole && isAssignedReviewer && isUnderReview ? (
@@ -349,6 +374,20 @@ export function ProposalDetailView({ id }: { id: string }) {
 
                 {/* БАРИМТ БИЧГИЙН МОДУЛЬ */}
                 <DocumentsList proposalId={id} status={proposal.status} isEditing={isEditing} />
+
+                {/* ШИНЭЭР НЭМЭГДСЭН: АЛБАН БИЧГИЙН ХЭСЭГ */}
+                {/* Зөвхөн SECRETARY, CHAIR, ADMIN эрхтэй хүмүүст л албан бичгийн удирдлага харагдана */}
+                {((proposal as any).decision_log_id || (proposal.final_decisions && proposal.final_decisions.length > 0)) &&
+                  user?.role !== "RESEARCHER" &&
+                  user?.role !== "REVIEWER" && (
+                    <div className="mt-8 pt-6 border-t border-gray-200">
+                      <DecisionLetterManager
+                        decisionLogId={(proposal as any).decision_log_id || proposal.final_decisions[0].id}
+                        proposalNo={(proposal as any).application_no || `ID: #${proposal.id}`}
+                        userRole={user?.role}
+                      />
+                    </div>
+                  )}
               </div>
             </div>
           )}

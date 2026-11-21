@@ -50,12 +50,16 @@ export const uploadProposalDocument = async (
   formData.append('file', file);
   formData.append('document_type', docType);
 
-  // API замыг /documents/ болгон засна
+  // multipart/form-data илгээх үед Content-Type-ийг гараар зааж өгөх нь алдаа үүсгэдэг тул
+  // Axios default header-ийг устгаж (delete) байна.
   const res = await api.post('/documents/', formData, {
-    headers: {
-      'Content-Type': 'multipart/form-data',
+    transformRequest: (data, headers) => {
+      // Илгээхийн өмнө хатуу заагдсан application/json-г устгана
+      delete headers['Content-Type']; 
+      return data;
     },
   });
+  
   return res.data;
 };
 

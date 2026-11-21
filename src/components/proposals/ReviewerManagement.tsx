@@ -5,9 +5,9 @@ import React, { useState, useEffect } from "react";
 interface Reviewer {
   id: number | string;
   username: string;
-  first_name?: string; // ? нэмсэн
-  last_name?: string; // ? нэмсэн
-  email?: string; // ? нэмсэн
+  first_name?: string;
+  last_name?: string;
+  email?: string;
   has_submitted?: boolean;
 }
 
@@ -16,26 +16,34 @@ interface ReviewerManagementProps {
   currentReviewers: Reviewer[];
   userRole?: string;
   onUpdate: () => void;
+  canManageReviewers?: boolean;
   // Шүүмжийн явцын мэдээлэл (ProposalSerializer-ээс ирсэн review_progress)
   reviewProgress?: {
     details: { reviewer_name: string; has_submitted: boolean }[];
   };
 }
 
-export default function ReviewerManagement({ proposalId, currentReviewers, userRole, onUpdate, reviewProgress }: ReviewerManagementProps) {
+export default function ReviewerManagement({
+  proposalId,
+  currentReviewers,
+  userRole,
+  onUpdate,
+  canManageReviewers = true,
+  reviewProgress,
+}: ReviewerManagementProps) {
   const [availableReviewers, setAvailableReviewers] = useState<Reviewer[]>([]);
   const [selectedReviewerId, setSelectedReviewerId] = useState<string>("");
   const [actionLoading, setActionLoading] = useState(false);
 
-  // Зөвхөн Дарга болон Нарийн бичигт томилох/хасах эрх нээнэ
+  // Зөвхөн Дарга, Нарийн бичиг (мөн төсөл шийдвэрлэгдээгүй үед) томилох/хасах эрх нээнэ
   const userRoleUpper = userRole?.toUpperCase();
-  const canManage = userRoleUpper === "CHAIR" || userRoleUpper === "SECRETARY";
+  const canManage = canManageReviewers && (userRoleUpper === "CHAIR" || userRoleUpper === "SECRETARY" || userRoleUpper === "ADMIN");
 
   useEffect(() => {
     if (canManage) {
       fetchAvailableReviewers();
     }
-  }, [canManage, currentReviewers]); // currentReviewers өөрчлөгдөх бүрт жагсаалтыг шинэчилнэ
+  }, [canManage, currentReviewers]);
 
   const fetchAvailableReviewers = async () => {
     try {
@@ -50,7 +58,7 @@ export default function ReviewerManagement({ proposalId, currentReviewers, userR
         const data = await res.json();
         const reviewersList: Reviewer[] = data.results ? data.results : data;
 
-        // 1. ЖАГСААЛТААС ШҮҮХ: Аль хэдийн томилогдсон хүмүүсийг унагах
+        // Аль хэдийн томилогдсон хүмүүсийг жагсаалтаас шүүх
         const currentIds = currentReviewers.map((r) => String(r.id));
         const filteredReviewers = reviewersList.filter((r) => !currentIds.includes(String(r.id)));
 
@@ -127,8 +135,7 @@ export default function ReviewerManagement({ proposalId, currentReviewers, userR
   const checkHasSubmitted = (reviewer: Reviewer) => {
     if (!reviewProgress || !reviewProgress.details) return false;
 
-    // Нэрээр нь тулгах (backend-ээс ирж буй нэр нь эсвэл username нь таарч байгаа эсэх)
-    const fullName = `${reviewer.first_name} ${reviewer.last_name}`.trim();
+    const fullName = `${reviewer.first_name || ""} ${reviewer.last_name || ""}`.trim();
     const matchName = fullName || reviewer.username;
 
     const detail = reviewProgress.details.find((d) => d.reviewer_name === matchName);
@@ -151,7 +158,6 @@ export default function ReviewerManagement({ proposalId, currentReviewers, userR
                     {reviewer.first_name ? `${reviewer.first_name} ${reviewer.last_name}` : reviewer.username}
                     <span className="text-[10px] font-normal text-gray-500">(@{reviewer.username})</span>
 
-                    {/* Төлөвийн жижиг Badge */}
                     {hasSubmitted ? (
                       <span className="px-1.5 py-0.5 text-[10px] bg-green-100 text-green-700 rounded-sm">Өгсөн</span>
                     ) : (
@@ -161,7 +167,7 @@ export default function ReviewerManagement({ proposalId, currentReviewers, userR
                   <p className="text-gray-500 text-xs">{reviewer.email}</p>
                 </div>
 
-                {/* 2. УСТГАХ ТОВЧ НУУХ ЛОГИК: Зөвхөн шүүмж өгөөгүй бөгөөд Дарга/Нарийн бичиг үед л "Хасах" товч харагдана */}
+                {/* Зөвхөн удирдах эрхтэй бөгөөд шүүмж өгөөгүй үед "Хасах" товч харагдана */}
                 {canManage && !hasSubmitted && (
                   <button
                     onClick={() => handleRemove(reviewer.id)}
