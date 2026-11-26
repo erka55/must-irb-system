@@ -48,6 +48,37 @@ class Proposal(models.Model):
         blank=True,
         verbose_name="Томилогдсон шүүмжлэгчид",
     )
+
+    # --- АРХИВЫН МЭДЭЭЛЭЛ (Журмын дагуу 5 жил хадгална) ---
+    is_archived = models.BooleanField(default=False, verbose_name="Архивлагдсан эсэх")
+    archive_number = models.CharField(
+        max_length=50,
+        unique=True,
+        null=True,
+        blank=True,
+        verbose_name="Архивын бүртгэлийн дугаар",
+    )
+    archived_at = models.DateTimeField(
+        null=True, blank=True, verbose_name="Архивласан огноо"
+    )
+    archived_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="archived_proposals",
+        verbose_name="Архивласан ажилтан",
+    )
+    retention_until = models.DateField(
+        null=True, blank=True, verbose_name="Хадгалах хугацаа дуусах огноо"
+    )
+    archive_notes = models.TextField(
+        blank=True,
+        null=True,
+        verbose_name="Архивын тэмдэглэл (Цаасан баримтын шүүгээ/хавтасны дугаар г.м)",
+    )
+    # -------------------------------------------------------
+
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="Үүсгэсэн огноо")
     updated_at = models.DateTimeField(auto_now=True, verbose_name="Шинэчилсэн огноо")
 

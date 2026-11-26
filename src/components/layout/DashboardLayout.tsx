@@ -3,7 +3,7 @@
 import React from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
-import NotificationBell from "./NotificationBell"; // NotificationBell импортолж байна
+import NotificationBell from "./NotificationBell";
 
 export function DashboardLayout({ children }: { children: React.ReactNode }) {
   const router = useRouter();
@@ -20,11 +20,15 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
     }
   };
 
+  const userRole = (user?.role || "").toUpperCase();
+  const canAccessArchive = ["CHAIR", "SECRETARY", "ADMIN"].includes(userRole);
+
   const navItems = [
     { label: "Хянах самбар", path: "/dashboard" },
     { label: "Төслүүд", path: "/proposals" },
     { label: "+ Шинэ төсөл", path: "/proposals/new" },
     { label: "Хорооны хурлууд", path: "/dashboard/meetings" },
+    ...(canAccessArchive ? [{ label: "🗄️ Архив", path: "/archive" }] : []),
   ];
 
   return (
@@ -38,7 +42,6 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
 
         {/* Баруун дээд хэсгийн мэдээлэл */}
         <div className="flex items-center gap-4">
-          {/* МЭДЭГДЛИЙН ХОНХИЙГ ЭНД БАЙРЛУУЛЛАА */}
           <NotificationBell />
 
           <div className="text-right border-l pl-4 border-gray-200">

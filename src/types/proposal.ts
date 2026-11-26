@@ -17,6 +17,7 @@ export interface Reviewer {
 
 export interface Proposal {
   id: number | string;
+  application_no?: string;
   title: string;
   summary?: string;
   status: string;
@@ -38,9 +39,16 @@ export interface Proposal {
       has_submitted: boolean;
     }[];
   };
+  // Архивын талбарууд
+  is_archived?: boolean;
+  archive_number?: string | null;
+  archived_at?: string | null;
+  archived_by?: number | null;
+  archived_by_name?: string | null;
+  retention_until?: string | null;
+  archive_notes?: string | null;
 }
 
-// Нэмэгдсэн интерфейс:
 export interface CreateProposalData {
   title: string;
   summary: string;

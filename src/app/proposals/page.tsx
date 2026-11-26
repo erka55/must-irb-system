@@ -11,16 +11,21 @@ import ProposalStatusBadge from "@/components/proposals/ProposalStatusBadge";
 
 export default function ProposalsPage() {
   const router = useRouter();
-  const { user } = useAuth(); // Нэвтэрсэн хэрэглэгчийн мэдээллийг авах
+  const { user } = useAuth();
   const [proposals, setProposals] = useState<Proposal[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
+  const userRole = (user?.role || "").toUpperCase();
+  const isCommitteeManager = ["CHAIR", "SECRETARY", "ADMIN"].includes(userRole);
+
   useEffect(() => {
+    if (!user) return;
+
     const fetchProposals = async () => {
       try {
-        const data = await getProposals();
-        console.log("Жагсаалтын өгөгдөл:", data); // ҮҮНИЙГ НЭМНЭ ҮҮ
+        // Дарга, Нарийн бичигт зөвхөн идэвхтэй (архивлагдаагүй) төслүүдийг харуулна
+        const data = await getProposals(isCommitteeManager ? false : undefined);
         setProposals(data);
       } catch (err: any) {
         console.error("Error fetching proposals:", err);
@@ -31,7 +36,7 @@ export default function ProposalsPage() {
     };
 
     fetchProposals();
-  }, []);
+  }, [user, isCommitteeManager]);
 
   return (
     <RoleGuard allowedRoles={["RESEARCHER", "REVIEWER", "CHAIR", "SECRETARY", "ADMIN"]}>
@@ -52,7 +57,9 @@ export default function ProposalsPage() {
           {loading ? (
             <p className="text-gray-500 text-center py-8">Ачаалж байна...</p>
           ) : proposals.length === 0 ? (
-            <div className="bg-white rounded-lg shadow p-8 text-center text-gray-500">Одоогоор бүртгэгдсэн төсөл байхгүй байна.</div>
+            <div className="bg-white rounded-lg shadow p-8 text-center text-gray-500">
+              Одоогоор идэвхтэй бүртгэгдсэн төсөл байхгүй байна.
+            </div>
           ) : (
             <div className="bg-white rounded-lg shadow overflow-hidden">
               <table className="w-full text-left border-collapse">
@@ -67,13 +74,12 @@ export default function ProposalsPage() {
                 </thead>
                 <tbody className="divide-y divide-gray-200 text-sm">
                   {proposals.map((item) => {
-                    // Хэрэглэгчийн ID болон төслийн судлаачийн ID таарч байгаа эсэхийг шалгах
                     const isMine = String(user?.id) === String(item.researcher);
 
                     return (
                       <tr key={item.id} className={`transition-colors ${isMine ? "bg-blue-50/40" : "hover:bg-gray-50"}`}>
                         <td className="p-4">
-                          <div className="flex items-center gap-2">
+                          <div className="flex items-center gap-2 flex-wrap">
                             <span
                               className={`font-medium ${
                                 isMine ? "text-blue-800 underline decoration-blue-400 underline-offset-4" : "text-gray-900"
@@ -86,11 +92,15 @@ export default function ProposalsPage() {
                                 Миний төсөл
                               </span>
                             )}
+                            {item.is_archived && (
+                              <span className="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-800 bg-slate-200 rounded-full whitespace-nowrap">
+                                🗄️ Архивлагдсан
+                              </span>
+                            )}
                           </div>
                         </td>
                         <td className="p-4 text-gray-600">{item.researcher_name || "-"}</td>
 
-                        {/* ТӨЛӨВ ХАРУУЛАХ БАГАНА: Баж болон Шүүмжлэгчдийн мэдээллийг хамт харуулна */}
                         <td className="p-4">
                           <div className="flex flex-col items-start gap-2">
                             <ProposalStatusBadge
@@ -99,7 +109,6 @@ export default function ProposalsPage() {
                               reviewProgress={item.review_progress}
                             />
 
-                            {/* Шүүмжлэгчдийн дэлгэрэнгүй төлөвийг жагсаах */}
                             {item.status === "UNDER_REVIEW" && item.review_progress?.details && (
                               <div className="flex flex-col gap-1 mt-1">
                                 {item.review_progress.details.map((detail: any, index: number) => (

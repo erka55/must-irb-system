@@ -8,6 +8,7 @@ from meetings.models import Meeting
 
 class ProposalSerializer(serializers.ModelSerializer):
     researcher_name = serializers.SerializerMethodField()
+    archived_by_name = serializers.SerializerMethodField()
     reviewers = serializers.SerializerMethodField()
     review_progress = serializers.SerializerMethodField()
     is_scheduled = serializers.SerializerMethodField()
@@ -31,7 +32,6 @@ class ProposalSerializer(serializers.ModelSerializer):
             ]
         return []
 
-    # <--- Прогресс тооцоолох функцийг Фронтэндтэй тааруулж шинэчлэв --->
     # <--- Прогресс тооцоолох функцийг Фронтэндтэй тааруулж шинэчлэв --->
     def get_review_progress(self, obj):
         if not hasattr(obj, "reviewers") or not hasattr(obj, "reviews"):
@@ -83,6 +83,11 @@ class ProposalSerializer(serializers.ModelSerializer):
             proposals=obj, status__in=["SCHEDULED", "IN_PROGRESS"]
         ).exists()
 
+    def get_archived_by_name(self, obj):
+        if obj.archived_by:
+            return obj.archived_by.get_full_name() or obj.archived_by.username
+        return None
+
     status_display = serializers.CharField(source="get_status_display", read_only=True)
 
     documents = DocumentSerializer(many=True, read_only=True)
@@ -93,6 +98,7 @@ class ProposalSerializer(serializers.ModelSerializer):
         model = Proposal
         fields = [
             "id",
+            "application_no",  # <--- Хэрэв дутуу байсан бол нэмчихвэл архивт хэрэгтэй
             "title",
             "summary",
             "status",
@@ -107,5 +113,22 @@ class ProposalSerializer(serializers.ModelSerializer):
             "reviews",
             "final_decisions",
             "is_scheduled",
+            # --- АРХИВЫН ТАЛБАРУУД ---
+            "is_archived",
+            "archive_number",
+            "archived_at",
+            "archived_by",
+            "archived_by_name",
+            "retention_until",
+            "archive_notes",
         ]
-        read_only_fields = ["researcher", "created_at", "updated_at"]
+        read_only_fields = [
+            "researcher",
+            "created_at",
+            "updated_at",
+            "is_archived",
+            "archive_number",
+            "archived_at",
+            "archived_by",
+            "retention_until",
+        ]

@@ -21,9 +21,10 @@ api.interceptors.request.use(
   (error) => Promise.reject(error)
 );
 
-// 1. Бүх хүсэлтийг татах (Export шаардлагатай)
-export const getProposals = async (): Promise<Proposal[]> => {
-  const res = await api.get('/proposals/');
+// 1. Бүх хүсэлтийг татах (Архивын төлөвөөр шүүх боломжтой)
+export const getProposals = async (isArchived?: boolean): Promise<Proposal[]> => {
+  const params = isArchived !== undefined ? { is_archived: isArchived } : {};
+  const res = await api.get('/proposals/', { params });
   return res.data;
 };
 
@@ -50,16 +51,13 @@ export const uploadProposalDocument = async (
   formData.append('file', file);
   formData.append('document_type', docType);
 
-  // multipart/form-data илгээх үед Content-Type-ийг гараар зааж өгөх нь алдаа үүсгэдэг тул
-  // Axios default header-ийг устгаж (delete) байна.
   const res = await api.post('/documents/', formData, {
     transformRequest: (data, headers) => {
-      // Илгээхийн өмнө хатуу заагдсан application/json-г устгана
-      delete headers['Content-Type']; 
+      delete headers['Content-Type'];
       return data;
     },
   });
-  
+
   return res.data;
 };
 
@@ -101,15 +99,77 @@ export const deleteProposal = async (id: string | number): Promise<void> => {
 };
 
 // 11. Төслийн мэдээлэл шинэчлэх (inline edit)
-export const updateProposal = async (id: string | number, data: { title?: string, summary?: string }): Promise<Proposal> => {
+export const updateProposal = async (
+  id: string | number,
+  data: { title?: string; summary?: string }
+): Promise<Proposal> => {
   const res = await api.patch(`/proposals/${id}/`, data);
   return res.data;
 };
 
 // 12. Шүүмжлэгчийн дүгнэлт оруулах
-export const submitReview = async (data: { proposal: number | string; comments: string; decision: string }) => {
+export const submitReview = async (data: {
+  proposal: number | string;
+  comments: string;
+  decision: string;
+}) => {
   const res = await api.post('/reviews/', data);
   return res.data;
 };
 
+// 13. Төслийг архивт шилжүүлэх (Дарга, Нарийн бичиг)
+export const archiveProposal = async (
+  proposalId: number | string,
+  archiveNotes: string = ''
+): Promise<Proposal> => {
+  const res = await api.post(`/proposals/${proposalId}/archive/`, {
+    archive_notes: archiveNotes,
+  });
+  return res.data;
+};
+
+// 14. Төслийг архиваас сэргээх (Зөвхөн Дарга)
+export const unarchiveProposal = async (
+  proposalId: number | string
+): Promise<Proposal> => {
+  const res = await api.post(`/proposals/${proposalId}/unarchive/`);
+  return res.data;
+};
+
+// 15. Архивын дугаар болон байршил/тэмдэглэл засах
+export const updateArchiveMetadata = async (
+  proposalId: number | string,
+  data: { archive_number?: string; archive_notes?: string }
+): Promise<Proposal> => {
+  const res = await api.patch(`/proposals/${proposalId}/update-archive/`, data);
+  return res.data;
+};
+
+// 16. Төслийн архивын бүх баримтыг ZIP файлаар татаж авах
+export const downloadProposalArchiveZip = async (
+  proposalId: number | string,
+  fileNameHint?: string
+): Promise<void> => {
+  try {
+    const res = await api.get(`/proposals/${proposalId}/export-zip/`, {
+      responseType: 'blob',
+    });
+
+    const blob = new Blob([res.data], { type: 'application/zip' });
+    const url = window.URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.setAttribute('download', `${fileNameHint || `IRB_Archive_${proposalId}`}.zip`);
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.URL.revokeObjectURL(url);
+  } catch (err: any) {
+    if (err.response?.data instanceof Blob) {
+      const text = await err.response.data.text();
+      console.error('ZIP export server error:', err.response.status, text);
+    }
+    throw err;
+  }
+};
 export default api;
