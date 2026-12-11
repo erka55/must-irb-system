@@ -35,3 +35,9 @@ body {
     cursor: not-allowed;
   }
 }
+
+/* Хөтчийн (Edge/IE) өөрийн давхар нууц үг харах товчийг нуух */
+input::-ms-reveal,
+input::-ms-clear {
+  display: none !important;
+}
