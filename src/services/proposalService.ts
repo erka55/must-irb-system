@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { Proposal, CreateProposalData } from '../types/proposal';
+import { Proposal, CreateProposalData, PostApprovalReport } from '../types/proposal';
 
 const api = axios.create({
   baseURL: process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8000/api',
@@ -172,4 +172,38 @@ export const downloadProposalArchiveZip = async (
     throw err;
   }
 };
+
+// 17. Зөвшөөрлийн дараах тайлан / хүсэлт илгээх (Судлаач)
+export const submitPostApprovalReport = async (
+  proposalId: number | string,
+  formData: FormData
+): Promise<PostApprovalReport> => {
+  const res = await api.post(
+    `/proposals/${proposalId}/post-approval-reports/`,
+    formData,
+    {
+      transformRequest: (data, headers) => {
+        delete headers['Content-Type'];
+        return data;
+      },
+    }
+  );
+  return res.data;
+};
+
+// 18. Зөвшөөрлийн дараах тайланг хянах / шийдвэрлэх (Дарга, Нарийн бичиг)
+export const reviewPostApprovalReport = async (
+  reportId: number | string,
+  data: {
+    status: 'ACKNOWLEDGED' | 'REVISION_REQUIRED';
+    reviewer_comment?: string;
+  }
+): Promise<PostApprovalReport> => {
+  const res = await api.post(
+    `/proposals/post-approval-reports/${reportId}/review/`,
+    data
+  );
+  return res.data;
+};
+
 export default api;

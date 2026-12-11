@@ -1,100 +1,65 @@
-'use client';
+import Link from "next/link";
+import Navbar from "@/components/landing/Navbar";
+import Hero from "@/components/landing/Hero";
+import IrbWizard from "@/components/landing/IrbWizard";
+import PublicDocuments from "@/components/landing/PublicDocuments";
+import AboutSection from "@/components/landing/AboutSection";
+import CurrentYear from "@/components/landing/CurrentYear";
 
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { login } from '../services/auth';
-
-export default function Home() {
-  const router = useRouter();
-  const [username, setUsername] = useState('');
-  const [password, setPassword] = useState('');
-  const [error, setError] = useState('');
-  const [loading, setLoading] = useState(false);
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setError('');
-    setLoading(false);
-
-    try {
-      setLoading(true);
-      await login({ username, password });
-      // Амжилттай нэвтэрвэл Удирдах хэсэг / Dashboard руу шилжинэ
-      router.push('/dashboard');
-    } catch (err: any) {
-      console.error('Login error:', err);
-      setError(
-        err.response?.data?.detail || 
-        'Хэрэглэгчийн нэр эсвэл нууц үг буруу байна!'
-      );
-    } finally {
-      setLoading(false);
-    }
-  };
-
+export default function HomePage() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-50 px-4 sm:px-6 lg:px-8">
-      <div className="w-full max-w-md space-y-8 rounded-2xl bg-white p-8 shadow-xl">
-        <div>
-          <h2 className="mt-2 text-center text-3xl font-extrabold tracking-tight text-gray-900">
-            ШУТИС - IRB Систем
-          </h2>
-          <p className="mt-2 text-center text-sm text-gray-600">
-            Ёс зүйн хяналтын хорооны системд нэвтрэх
-          </p>
+    <div className="min-h-screen bg-gray-100 font-sans flex flex-col">
+      <Navbar />
+
+      <main className="flex-1 px-4 space-y-8 pb-16">
+        <Hero />
+
+        {/* Шуурхай үйлдлийн товчлуурууд */}
+        <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4 bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
+          <div className="text-sm text-gray-700">
+            <span className="font-semibold text-blue-950">Судалгааны хүсэлт илгээх үү?</span> Эхлээд доорх шалгуураар судалгааныхаа
+            эрсдэлийн түвшинг тодорхойлно уу.
+          </div>
+          <div className="flex items-center gap-3">
+            <a
+              href="#wizard"
+              className="px-4 py-2 text-xs font-semibold text-blue-900 bg-blue-50 border border-blue-200 rounded-lg hover:bg-blue-100 transition"
+            >
+              🔍 Эрсдэл шалгах
+            </a>
+            <Link href="/login" className="px-4 py-2 text-xs font-semibold text-white bg-blue-900 rounded-lg hover:bg-blue-800 transition">
+              📝 Хүсэлт илгээх (Нэвтрэх)
+            </Link>
+          </div>
         </div>
 
-        {error && (
-          <div className="rounded-lg bg-red-50 p-4 text-sm text-red-600 border border-red-200 text-center">
-            {error}
-          </div>
-        )}
+        <section id="wizard" className="scroll-mt-20">
+          <IrbWizard />
+        </section>
 
-        <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
-          <div className="space-y-4 rounded-md shadow-sm">
-            <div>
-              <label htmlFor="username" className="block text-sm font-medium text-gray-700 mb-1">
-                Хэрэглэгчийн нэр
-              </label>
-              <input
-                id="username"
-                name="username"
-                type="text"
-                required
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-                className="relative block w-full rounded-lg border border-gray-300 px-3 py-2.5 text-gray-900 placeholder-gray-400 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 sm:text-sm"
-                placeholder="Нэвтрэх нэрээ оруулна уу"
-              />
-            </div>
-            <div>
-              <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1">
-                Нууц үг
-              </label>
-              <input
-                id="password"
-                name="password"
-                type="password"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="relative block w-full rounded-lg border border-gray-300 px-3 py-2.5 text-gray-900 placeholder-gray-400 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 sm:text-sm"
-                placeholder="Нууц үгээ оруулна уу"
-              />
-            </div>
-          </div>
+        <section id="documents" className="scroll-mt-20">
+          <PublicDocuments />
+        </section>
 
+        <section id="about" className="scroll-mt-20">
+          <AboutSection />
+        </section>
+      </main>
+
+      <footer className="bg-slate-900 text-slate-300 py-8 px-6 border-t border-slate-800">
+        <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-4 text-xs">
           <div>
-            <button
-              type="submit"
-              disabled={loading}
-              className="group relative flex w-full justify-center rounded-lg border border-transparent bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 disabled:opacity-50 transition-colors"
-            >
-              {loading ? 'Нэвтэрч байна...' : 'Нэвтрэх'}
-            </button>
+            <p className="font-bold text-white text-sm">ШУТИС — Судалгааны Ёс Зүйн Хяналтын Хороо (IRB)</p>
+            <p className="text-slate-400 mt-1">Улаанбаатар хот, Сүхбаатар дүүрэг, 8-р хороо, Бага тойруу-34, ШУТИС-ийн Төв байр</p>
           </div>
-        </form>
-      </div>
+          <div className="text-slate-400 md:text-right">
+            <p>Цахим шуудан: irb@must.edu.mn</p>
+            <p className="mt-1">
+              © <CurrentYear /> Шинжлэх Ухаан, Технологийн Их Сургууль
+            </p>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }

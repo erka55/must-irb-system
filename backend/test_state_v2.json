@@ -1,0 +1,545 @@
+[
+{
+  "model": "users.user",
+  "pk": 1,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$Efq6PCx1QQmFybDMw62SQz$UioalVHIy6dh1WF+PtU7XEChTT2Vqxdy2kTI56u4jFw=",
+    "last_login": null,
+    "is_superuser": true,
+    "username": "erka",
+    "first_name": "Эрдэнэбаатар",
+    "last_name": "Алтангэрэл",
+    "email": "a_erka@yahoo.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-10-14T00:39:46Z",
+    "role": "CHAIR",
+    "phone_number": "86339943",
+    "department": "ШУТИС",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "users.user",
+  "pk": 2,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$B8pt977U1SvxOzAtP5W8BG$g1wvvBbLtb5NV2BmW4h3MbhjctSZN6rJT9IK0RIm63E=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "res1",
+    "first_name": "Баатар",
+    "last_name": "Болд",
+    "email": "res1@must.edu.mn",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-10-14T03:27:46Z",
+    "role": "RESEARCHER",
+    "phone_number": "86008604",
+    "department": "МУИС",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "users.user",
+  "pk": 3,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$wExbyOWDRlMNqFWx7UxMph$CqYTpBY0yN2BdSPsaVx9Rdz+UUkmWDsSqPXAhh586Zk=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "res2",
+    "first_name": "Сүхбаатар",
+    "last_name": "Баттулга",
+    "email": "res2@num.edu.mn",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-10-14T03:34:26Z",
+    "role": "RESEARCHER",
+    "phone_number": "86008605",
+    "department": "МУИС",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "users.user",
+  "pk": 4,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$G7oZI4IaUye5JOK0h2RzxR$eh9JTETDt1njt0R8S11vTZi5VQdwHkkTfS76k1OSnMc=",
+    "last_login": null,
+    "is_superuser": true,
+    "username": "bat",
+    "first_name": "Бат",
+    "last_name": "Нацаг",
+    "email": "bat@num.edu.mn",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-10-15T14:22:26Z",
+    "role": "REVIEWER",
+    "phone_number": "86008601",
+    "department": "МУИС",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "users.user",
+  "pk": 5,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$oKnEBScDqjoTcpF5i1Vaz1$FbnikUwkRC7S0lqQT5hhSS3EAiWybNQsKk/pHU1Ex7Y=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "suren",
+    "first_name": "Сүрэн",
+    "last_name": "Бадам",
+    "email": "suren@must.edu.mn",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-10-16T07:28:44Z",
+    "role": "SECRETARY",
+    "phone_number": "86008602",
+    "department": "ШУТИС",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "users.user",
+  "pk": 6,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$A6eahqBzB9shkOqxs8Arjk$ICfruJeh54w5/u/BXmZA+j9V2e5pvCPBznpEPCJ8pfM=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "test_researcher",
+    "first_name": "Судлаач",
+    "last_name": "Тест",
+    "email": "researcher@test.mn",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-10-17T09:22:34Z",
+    "role": "RESEARCHER",
+    "phone_number": "86008606",
+    "department": "АШУҮИС",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "users.user",
+  "pk": 7,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$e8Wt0JeCStFaEgaRSvLRfT$6d05LuNXjqBjfIv/xuZbhiS/7YtLrTYlltMSmiDpE5k=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "dorj",
+    "first_name": "Доржсүрэн",
+    "last_name": "Банзрагч",
+    "email": "dorj@msue.edu.mn",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-10-17T13:50:59Z",
+    "role": "REVIEWER",
+    "phone_number": "86008603",
+    "department": "МУБИС",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "proposals.proposal",
+  "pk": 1,
+  "fields": {
+    "application_no": "IRB-2026-3E88F5",
+    "title": "Кибер аюулгүй байдлын судалгаа",
+    "summary": "Энэхүү судалгаагаар эмнэлгийн системүүдийн нууцлалыг судална.",
+    "methodology": "Асуулгын болон туршилтын арга",
+    "researcher": 1,
+    "review_level": "FULL_BOARD",
+    "status": "DRAFT",
+    "is_archived": false,
+    "archive_number": null,
+    "archived_at": null,
+    "archived_by": null,
+    "retention_until": null,
+    "archive_notes": null,
+    "created_at": "2026-10-14T04:31:06Z",
+    "updated_at": "2026-11-05T14:10:12Z",
+    "reviewers": []
+  }
+},
+{
+  "model": "proposals.proposal",
+  "pk": 2,
+  "fields": {
+    "application_no": "IRB-2026-9B4D2C",
+    "title": "Эмнэлгийн оношилгоонд ХО ашиглах нь",
+    "summary": "Энэ судалгаа нь эмнэлгийн дүрслэл оношлогооны зургийг хиймэл оюунаар шинжилж, оношийн нарийвчлал, хурдыг эмч нартай харьцуулан үнэлэх зорилготой. Хоёр эмнэлгийн нэргүйжүүлсэн 2,000 зургийг ашиглана. Гол ёс зүйн асуудал нь өвчтөний мэдээллийн нууцлал юм.",
+    "methodology": "Хоёр эмнэлгийн 2022–2025 оны нэргүй болгосон 2,000 зургийг ашиглан гүн сургалтын загвар сургаж, эмч нарын оноштой харьцуулна.",
+    "researcher": 2,
+    "review_level": "FULL_BOARD",
+    "status": "SUBMITTED",
+    "is_archived": false,
+    "archive_number": null,
+    "archived_at": null,
+    "archived_by": null,
+    "retention_until": null,
+    "archive_notes": null,
+    "created_at": "2026-10-16T03:20:00Z",
+    "updated_at": "2026-11-18T05:26:31.763Z",
+    "reviewers": []
+  }
+},
+{
+  "model": "proposals.proposal",
+  "pk": 3,
+  "fields": {
+    "application_no": "IRB-2026-F3B1AF",
+    "title": "ЭМД-ын судалгаа",
+    "summary": "Энэ судалгаа нь эрүүл мэндийн даатгалын үйлчилгээнд иргэдийн сэтгэл ханам ж,санхүүгийн хүртээмжийг тодорхойлно. Улаанбаатар хотын 400 иргэнээс асуумжаар мэдээлэл цуглуулна. Гол ёс зүйн асуудал нь оролцогчийн нэр нууц, орлого болон өвчний мэдээллийн хамгаалалт юм.",
+    "methodology": "Энэ судалгаа нь эрүүл мэндийн даатгалын үйлчилгээнд иргэдийн сэтгэл ханамж, санхүүгийн хүртээмжийг тодорхойлно. Улаанбаатар хотын 400 иргэнээс асуумжаар мэдээлэл цуглуулна. Гол ёс зүйн асуудал нь оролцогчийн нэр нууц, орлого болон өвчний мэдээллийн хамгаалалт юм.",
+    "researcher": 3,
+    "review_level": "EXEMPTED",
+    "status": "APPROVED",
+    "is_archived": true,
+    "archive_number": "ARC-2026-0003",
+    "archived_at": "2026-11-26T08:44:31.335Z",
+    "archived_by": 1,
+    "retention_until": "2031-11-26",
+    "archive_notes": "Хавтас №1/2026",
+    "created_at": "2026-10-19T05:01:43Z",
+    "updated_at": "2026-11-26T08:44:31.337Z",
+    "reviewers": [
+      7
+    ]
+  }
+},
+{
+  "model": "proposals.proposal",
+  "pk": 4,
+  "fields": {
+    "application_no": "IRB-2026-7C74D2",
+    "title": "Сэтгэцийн эмгэгийн судалгаа",
+    "summary": "Энэ судалгаа нь залуу хүмүүсийн сэтгэцийн эмгэгийн тархалт болон эмчилгээний хүртээмжийг судална. Сэтгэцийн эрүүл мэндийн төвд хандсан 18–35 насны 150 өвчтөнтэй ярилцлага хийнэ. Оролцогчид эмзэг бүлэгт хамаарах тул мэдээлэлтэй зөвшөөрөл, нууцлал, сэтгэл зүйн дэмжлэг гол ёс зүйн асуудал болно.",
+    "methodology": "Сэтгэцийн эрүүл мэндийн төвд хандсан 18–35 насны 150 өвчтөнтэй хагас бүтэцтэй ярилцлага хийж, эмнэлгийн түүхээс мэдээлэл авна.",
+    "researcher": 4,
+    "review_level": "EXEMPTED",
+    "status": "REJECTED",
+    "is_archived": true,
+    "archive_number": "ARC-2026-0004",
+    "archived_at": "2026-11-26T08:53:06.222Z",
+    "archived_by": 1,
+    "retention_until": "2031-11-26",
+    "archive_notes": "Хавтас №2/2026",
+    "created_at": "2026-10-21T07:18:32Z",
+    "updated_at": "2026-11-26T08:53:06.222Z",
+    "reviewers": [
+      5
+    ]
+  }
+},
+{
+  "model": "proposals.proposal",
+  "pk": 5,
+  "fields": {
+    "application_no": "IRB-2026-D4E6F8",
+    "title": "Цахим сургалтын үр ашгийн судалгаа",
+    "summary": "Энэ судалгаа нь цахим сургалтын үр дүнг танхимын сургалттай харьцуулж, оюутны амжилтад нөлөөлөх хүчин зүйлсийг тодорхойлно. ШУТИС-ийн 300 оюутны дүн болон асуумжийг ашиглана. Гол ёс зүйн асуудал нь сайн дурын оролцоо болон дүнгийн мэдээллийн нэргүйжүүлэлт юм.",
+    "methodology": "ШУТИС-ийн 1–3-р курсийн 300 оюутны сүүлийн хоёр семестрийн дүн болон асуумжийн хариуг харьцуулан шинжилнэ.",
+    "researcher": 5,
+    "review_level": "EXEMPTED",
+    "status": "SUBMITTED",
+    "is_archived": false,
+    "archive_number": null,
+    "archived_at": null,
+    "archived_by": null,
+    "retention_until": null,
+    "archive_notes": null,
+    "created_at": "2026-10-22T02:05:00Z",
+    "updated_at": "2026-11-18T06:18:10.056Z",
+    "reviewers": []
+  }
+},
+{
+  "model": "proposals.proposal",
+  "pk": 6,
+  "fields": {
+    "application_no": "IRB-2026-1BE7BD",
+    "title": "МХТ-ийн бодлогын хэрэгжилтийн судалгаа",
+    "summary": "Мэдээлэл холбооны салбарын инновацийн бодлого",
+    "methodology": "Баримт бичгийн шинжилгээ",
+    "researcher": 6,
+    "review_level": "EXEMPTED",
+    "status": "DRAFT",
+    "is_archived": false,
+    "archive_number": null,
+    "archived_at": null,
+    "archived_by": null,
+    "retention_until": null,
+    "archive_notes": null,
+    "created_at": "2026-10-26T03:06:37Z",
+    "updated_at": "2026-11-05T14:10:12Z",
+    "reviewers": []
+  }
+},
+{
+  "model": "proposals.proposal",
+  "pk": 7,
+  "fields": {
+    "application_no": "IRB-2026-8E3A7D",
+    "title": "Сургалтын орчны эргономик",
+    "summary": "Ширээ, сандлын хэмжээний сургалтын үр дүнд үзүүлэх нөлөө",
+    "methodology": "Хэмжилт, туршилт",
+    "researcher": 7,
+    "review_level": "EXPEDITED",
+    "status": "DRAFT",
+    "is_archived": false,
+    "archive_number": null,
+    "archived_at": null,
+    "archived_by": null,
+    "retention_until": null,
+    "archive_notes": null,
+    "created_at": "2026-10-27T01:15:00Z",
+    "updated_at": "2026-11-05T14:10:12Z",
+    "reviewers": []
+  }
+},
+{
+  "model": "documents.document",
+  "pk": 1,
+  "fields": {
+    "proposal": 3,
+    "document_type": "PROTOCOL",
+    "file": "proposals_docs/2026/11/02_proposal2_health_insurance_study.pdf",
+    "uploaded_at": "2026-11-18T05:25:06.235Z"
+  }
+},
+{
+  "model": "documents.document",
+  "pk": 2,
+  "fields": {
+    "proposal": 2,
+    "document_type": "PROTOCOL",
+    "file": "proposals_docs/2026/11/01_proposal1_AI_in_medical_diagnostics.pdf",
+    "uploaded_at": "2026-11-18T05:25:43.772Z"
+  }
+},
+{
+  "model": "documents.document",
+  "pk": 3,
+  "fields": {
+    "proposal": 4,
+    "document_type": "PROTOCOL",
+    "file": "proposals_docs/2026/11/11_proposal4_mental_disorders_study.pdf",
+    "uploaded_at": "2026-11-18T06:16:44.138Z"
+  }
+},
+{
+  "model": "documents.document",
+  "pk": 4,
+  "fields": {
+    "proposal": 5,
+    "document_type": "PROTOCOL",
+    "file": "proposals_docs/2026/11/10_proposal3_online_learning_effectiveness.pdf",
+    "uploaded_at": "2026-11-18T06:17:34.647Z"
+  }
+},
+{
+  "model": "reviews.review",
+  "pk": 1,
+  "fields": {
+    "proposal": 3,
+    "reviewer": 7,
+    "comments": "Зөвшөөрөх саналтай",
+    "decision": "ACCEPT",
+    "is_completed": true,
+    "assigned_at": "2026-11-26T07:41:41.378Z",
+    "completed_at": "2026-11-26T07:41:41.377Z"
+  }
+},
+{
+  "model": "reviews.review",
+  "pk": 2,
+  "fields": {
+    "proposal": 4,
+    "reviewer": 5,
+    "comments": "Татгалзах саналтай",
+    "decision": "REJECT",
+    "is_completed": true,
+    "assigned_at": "2026-11-26T07:52:17.658Z",
+    "completed_at": "2026-11-26T07:52:17.658Z"
+  }
+},
+{
+  "model": "meetings.meeting",
+  "pk": 1,
+  "fields": {
+    "title": "Хурал №1",
+    "meeting_date": "2026-11-30T05:42:00Z",
+    "location": "1-203",
+    "status": "COMPLETED",
+    "created_at": "2026-11-26T07:42:48.730Z",
+    "updated_at": "2026-11-26T07:43:49.049Z",
+    "proposals": [
+      3
+    ]
+  }
+},
+{
+  "model": "meetings.meeting",
+  "pk": 2,
+  "fields": {
+    "title": "Хурал №2",
+    "meeting_date": "2026-12-01T22:52:00Z",
+    "location": "6-101",
+    "status": "COMPLETED",
+    "created_at": "2026-11-26T07:53:11.057Z",
+    "updated_at": "2026-11-26T07:54:13.315Z",
+    "proposals": [
+      4
+    ]
+  }
+},
+{
+  "model": "meetings.decisionlog",
+  "pk": 1,
+  "fields": {
+    "meeting": 1,
+    "proposal": 3,
+    "decision": "APPROVED",
+    "meeting_minutes": "Олонхын саналаао зөвшөөрөв",
+    "protocol_file": "protocols/2026/11/06_protocol1_meeting1_proposal1_8gLLj2T.pdf",
+    "recorded_by": 5,
+    "created_at": "2026-11-26T07:43:49.034Z"
+  }
+},
+{
+  "model": "meetings.decisionlog",
+  "pk": 2,
+  "fields": {
+    "meeting": 2,
+    "proposal": 4,
+    "decision": "REJECTED",
+    "meeting_minutes": "Олонхын саналаар татгалзахаар шийдэв.",
+    "protocol_file": "protocols/2026/11/07_protocol2_meeting2_proposal2_NBA5mnj.pdf",
+    "recorded_by": 5,
+    "created_at": "2026-11-26T07:54:13.298Z"
+  }
+},
+{
+  "model": "meetings.decisionletter",
+  "pk": 1,
+  "fields": {
+    "decision_log": 1,
+    "status": "FINALIZED",
+    "draft_text": "Төслийг албан ёсоор зөвшөөрөв",
+    "scanned_pdf": "decision_letters/08_decision1_meeting1_proposal1_conditionally_approved_FMouVuz.pdf",
+    "approved_by": 1,
+    "approved_at": "2026-11-26T07:45:23.361Z",
+    "created_at": "2026-11-26T07:45:09.384Z",
+    "updated_at": "2026-11-26T07:45:35.547Z"
+  }
+},
+{
+  "model": "meetings.decisionletter",
+  "pk": 2,
+  "fields": {
+    "decision_log": 2,
+    "status": "FINALIZED",
+    "draft_text": "Олонхын саналаар татгалзав. Шийдвэрийг засав",
+    "scanned_pdf": "decision_letters/09_decision2_meeting2_proposal2_returned_for_revision_SxhUwGU.pdf",
+    "approved_by": 1,
+    "approved_at": "2026-11-26T07:55:50.212Z",
+    "created_at": "2026-11-26T07:55:02.958Z",
+    "updated_at": "2026-11-26T07:56:14.524Z"
+  }
+},
+{
+  "model": "notifications.notification",
+  "pk": 1,
+  "fields": {
+    "recipient": 7,
+    "title": "Шинэ судалгааны хүсэлт томилогдлоо",
+    "message": "Та 'ЭМД-ын судалгаа' хүсэлтэд шүүмжлэгчээр томилогдлоо.",
+    "is_read": false,
+    "created_at": "2026-11-26T07:40:51.168Z"
+  }
+},
+{
+  "model": "notifications.notification",
+  "pk": 2,
+  "fields": {
+    "recipient": 1,
+    "title": "Шүүмжийн дүгнэлт орлоо",
+    "message": "Шүүмжлэгч Доржсүрэн Банзрагч 'ЭМД-ын судалгаа' төсөл дээр дүгнэлт орууллаа.",
+    "is_read": false,
+    "created_at": "2026-11-26T07:41:41.392Z"
+  }
+},
+{
+  "model": "notifications.notification",
+  "pk": 3,
+  "fields": {
+    "recipient": 5,
+    "title": "Шүүмжийн дүгнэлт орлоо",
+    "message": "Шүүмжлэгч Доржсүрэн Банзрагч 'ЭМД-ын судалгаа' төсөл дээр дүгнэлт орууллаа.",
+    "is_read": false,
+    "created_at": "2026-11-26T07:41:41.402Z"
+  }
+},
+{
+  "model": "notifications.notification",
+  "pk": 4,
+  "fields": {
+    "recipient": 3,
+    "title": "Хурлын шийдвэр гарлаа",
+    "message": "Таны 'ЭМД-ын судалгаа' судалгааны хүсэлт хурлаар орж, дараах шийдвэр гарлаа: Батлагдсан / Зөвшөөрөгдсөн.",
+    "is_read": false,
+    "created_at": "2026-11-26T07:43:49.058Z"
+  }
+},
+{
+  "model": "notifications.notification",
+  "pk": 5,
+  "fields": {
+    "recipient": 5,
+    "title": "Шинэ судалгааны хүсэлт томилогдлоо",
+    "message": "Та 'Сэтгэцийн эмгэгийн судалгаа' хүсэлтэд шүүмжлэгчээр томилогдлоо.",
+    "is_read": false,
+    "created_at": "2026-11-26T07:51:26.569Z"
+  }
+},
+{
+  "model": "notifications.notification",
+  "pk": 6,
+  "fields": {
+    "recipient": 1,
+    "title": "Шүүмжийн дүгнэлт орлоо",
+    "message": "Шүүмжлэгч Сүрэн Бадам 'Сэтгэцийн эмгэгийн судалгаа' төсөл дээр дүгнэлт орууллаа.",
+    "is_read": false,
+    "created_at": "2026-11-26T07:52:17.671Z"
+  }
+},
+{
+  "model": "notifications.notification",
+  "pk": 7,
+  "fields": {
+    "recipient": 5,
+    "title": "Шүүмжийн дүгнэлт орлоо",
+    "message": "Шүүмжлэгч Сүрэн Бадам 'Сэтгэцийн эмгэгийн судалгаа' төсөл дээр дүгнэлт орууллаа.",
+    "is_read": false,
+    "created_at": "2026-11-26T07:52:17.685Z"
+  }
+},
+{
+  "model": "notifications.notification",
+  "pk": 8,
+  "fields": {
+    "recipient": 4,
+    "title": "Хурлын шийдвэр гарлаа",
+    "message": "Таны 'Сэтгэцийн эмгэгийн судалгаа' судалгааны хүсэлт хурлаар орж, дараах шийдвэр гарлаа: Татгалзсан.",
+    "is_read": false,
+    "created_at": "2026-11-26T07:54:13.325Z"
+  }
+}
+]
