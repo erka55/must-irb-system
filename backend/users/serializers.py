@@ -3,6 +3,8 @@ from django.contrib.auth import get_user_model
 from rest_framework import serializers
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 
+from .models import AuditLog
+
 User = get_user_model()
 
 SINGLE_ACTIVE_ROLE_LABELS = {
@@ -12,7 +14,6 @@ SINGLE_ACTIVE_ROLE_LABELS = {
 }
 
 
-# 1. Хэрэглэгчийн үндсэн болон Админ удирдлагын Serializer
 class UserSerializer(serializers.ModelSerializer):
     role_display = serializers.CharField(source="get_role_display", read_only=True)
     password = serializers.CharField(
@@ -119,7 +120,6 @@ class UserSerializer(serializers.ModelSerializer):
         return instance
 
 
-# 2. JWT Токений Payload дээр хэрэглэгчийн мэдээллийг хавсаргах Serializer
 class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
     def validate(self, attrs):
         data = super().validate(attrs)
@@ -132,3 +132,30 @@ class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
             "last_name": self.user.last_name,
         }
         return data
+
+
+class AuditLogSerializer(serializers.ModelSerializer):
+    category_display = serializers.CharField(
+        source="get_category_display", read_only=True
+    )
+    action_display = serializers.CharField(source="get_action_display", read_only=True)
+
+    class Meta:
+        model = AuditLog
+        fields = [
+            "id",
+            "actor",
+            "actor_name",
+            "actor_role",
+            "category",
+            "category_display",
+            "action",
+            "action_display",
+            "target_type",
+            "target_id",
+            "target_label",
+            "description",
+            "details",
+            "ip_address",
+            "created_at",
+        ]

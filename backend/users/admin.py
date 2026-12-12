@@ -1,27 +1,45 @@
+# backend/users/admin.py
 from django.contrib import admin
-from django.contrib.auth.admin import UserAdmin
-from .models import User
+from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
+from .models import AuditLog, User
 
 
 @admin.register(User)
-class CustomUserAdmin(UserAdmin):
-    # 'full_name'-ийн оронд 'first_name', 'last_name'-ийг орууллаа
+class UserAdmin(BaseUserAdmin):
     list_display = (
         "username",
         "email",
         "first_name",
         "last_name",
         "role",
-        "is_staff",
+        "department",
         "is_active",
     )
-
-    # Хэрэглэгч засах цонхонд харагдах талбарууд
-    fieldsets = UserAdmin.fieldsets + (
-        ("IRB Системийн Тохиргоо", {"fields": ("role", "phone_number", "department")}),
+    list_filter = ("role", "is_active", "is_staff")
+    fieldsets = BaseUserAdmin.fieldsets + (
+        ("IRB Мэдээлэл", {"fields": ("role", "phone_number", "department")}),
     )
 
-    # Шинэ хэрэглэгч үүсгэх цонхны талбарууд
-    add_fieldsets = UserAdmin.add_fieldsets + (
-        ("IRB Системийн Тохиргоо", {"fields": ("role", "phone_number", "department")}),
+
+@admin.register(AuditLog)
+class AuditLogAdmin(admin.ModelAdmin):
+    list_display = (
+        "created_at",
+        "category",
+        "action",
+        "actor_name",
+        "target_label",
+        "ip_address",
     )
+    list_filter = ("category", "action", "created_at")
+    search_fields = ("actor_name", "target_label", "description", "ip_address")
+    readonly_fields = [f.name for f in AuditLog._meta.fields]
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False

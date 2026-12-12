@@ -43,6 +43,7 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
       return [
         { label: "📊 Админ самбар", path: "/dashboard", exact: true },
         { label: "👥 Хэрэглэгчид", path: "/admin/users" },
+        { label: "📜 Үйлдлийн түүх", path: "/admin/audit-logs" },
         { label: "📋 Бүх төслүүд", path: "/proposals" },
         { label: "🏛️ Хорооны хурлууд", path: "/dashboard/meetings" },
         { label: "🗄️ Архив", path: "/archive" },

@@ -88,3 +88,56 @@ export const resetUserPassword = async (
   const response = await api.post(`/users/${id}/reset-password/`, { new_password });
   return response.data;
 };
+
+// --- СИСТЕМИЙН ҮЙЛДЛИЙН ТҮҮХ (AUDIT LOG) ---
+
+export type AuditCategory = 'ALL' | 'AUTH' | 'USER' | 'PROPOSAL' | 'MEETING' | 'SYSTEM';
+
+export interface AuditLogItem {
+  id: number;
+  actor: number | null;
+  actor_name: string;
+  actor_role: string;
+  category: Exclude<AuditCategory, 'ALL'>;
+  category_display: string;
+  action: string;
+  action_display: string;
+  target_type: string;
+  target_id: string;
+  target_label: string;
+  description: string;
+  details: Record<string, unknown>;
+  ip_address: string | null;
+  created_at: string;
+}
+
+export interface AuditLogResponse {
+  total: number;
+  summary: Record<AuditCategory, number>;
+  results: AuditLogItem[];
+}
+
+export interface AuditLogFilters {
+  category?: AuditCategory;
+  search?: string;
+  date_from?: string;
+  date_to?: string;
+  limit?: number;
+}
+
+export const getAuditLogs = async (
+  filters?: AuditLogFilters
+): Promise<AuditLogResponse> => {
+  const response = await api.get('/users/audit-logs/', {
+    params: {
+      ...(filters?.category && filters.category !== 'ALL'
+        ? { category: filters.category }
+        : {}),
+      ...(filters?.search ? { search: filters.search } : {}),
+      ...(filters?.date_from ? { date_from: filters.date_from } : {}),
+      ...(filters?.date_to ? { date_to: filters.date_to } : {}),
+      limit: filters?.limit ?? 200,
+    },
+  });
+  return response.data;
+};

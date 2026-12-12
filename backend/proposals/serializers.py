@@ -234,6 +234,7 @@ class ProposalSerializer(serializers.ModelSerializer):
             "archive_notes",
         ]
         read_only_fields = [
+            "application_no",
             "researcher",
             "approved_at",
             "approval_expires_at",
